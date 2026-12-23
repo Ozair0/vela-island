@@ -84,41 +84,415 @@ dialog[open]{animation:enter .35s var(--ease)}
  footer{align-items:start;gap:22px}
  footer span{order:3;flex-basis:100%}
 }
-:root{--accent:#c5ff74;--ink:#152810;--pad:8vw}
-body{color:#0e3d37}
-.hero{color:white;background:#167798}
-.opening{animation:pan 2.8s var(--ease) both;transform-origin:50% 77%}
-@keyframes pan{from{transform:scale(1.95)}}
-.scene{position:absolute;inset:0;animation:fade 1.2s 1.6s both}
-.veil{background:linear-gradient(#00394c56,transparent 50%)}
-.front{clip-path:polygon(0 51.5%,33% 51.5%,37% 50%,42% 45%,45.5% 37.5%,47.1% 37.5%,47.4% 30%,48.7% 27.3%,50.6% 27%,52% 28.6%,52.8% 37.4%,54.4% 38%,57.5% 45%,62.2% 50.2%,66% 51.6%,100% 51.6%,100% 100%,0 100%)}
-.scene img{object-fit:fill}
-h1{position:absolute;top:16%;width:100%;font-size:min(20vw,32vh);text-align:center;line-height:.9;letter-spacing:-.082em;animation:enter 1.3s 1.95s both}
-h1 span{display:block;font-size:.14em;font-weight:400;letter-spacing:-.045em;line-height:1.3}
-.brand{font-weight:400;font-size:clamp(1.1rem,1.55vw,1.8rem)}
-header,.down{animation:enter 1s 1.55s backwards}
-nav{border-radius:50px;gap:0;background:#ffffff29;backdrop-filter:blur(12px);padding:4px}
-nav>*{padding:.65em 1.35em;border-radius:60px}
-nav>*:hover,nav a:first-child{background:white;color:#333;text-decoration:none}
-.doors{display:flex;z-index:9;justify-content:space-between;overflow:hidden}
-.doors i{width:50%;background:linear-gradient(95deg,#edf1f2,#cbd0d2);box-shadow:inset 0 0 0 6px #e3e5e8,0 0 20px #2234;animation:door 1.65s var(--ease) both}
-.doors i+i{background:linear-gradient(90deg,#cbd0d2,#edf1f2);animation-name:rightDoor}
-.doors i+i:after{content:'';position:absolute;left:3%;top:51%;height:1.3vh;width:6vw;border-radius:9px;background:#262729;box-shadow:0 4px 8px #0004}
-.doors i+i:before{content:'';position:absolute;left:2%;top:50%;height:3.4vh;width:3.4vh;border-radius:50%;background:#35393b;box-shadow:0 4vh 0 -4px #222}
-@keyframes door{to{transform:translateX(-105%)}}
-@keyframes rightDoor{to{transform:translateX(105%)}}
-.down{position:absolute;bottom:4%;right:4%;font-size:1.25rem}
-.split img,.tile figure{border-radius:22px}
-#villas{background:#eef4ef}
-@media(max-aspect-ratio:5/4){
-.scene{width:148svh;min-width:980px;left:50%;margin-left:min(-74svh,-490px)}
-h1{font-size:22vw;top:17%}
-h1 span{font-size:clamp(1.2rem,3.3vw,2rem)}
+/* The arrival is a natural scroll range, with a single pinned camera. */
+:root{
+ --accent:#c8fa80;
+ --ink:#072e28;
+ --paper:#f8f9f0;
+ --ocean:#0a3933;
+ --pad:clamp(24px,6.2vw,156px);
+ --glide:cubic-bezier(.19,.77,.17,1)
 }
-@media(max-width:760px){.hero{min-height:665px}.down{font-size:1rem}header{padding-inline:5%}}
-@media(min-aspect-ratio:5/4){h1{top:13.2%;font-size:min(19.7vw,30vh)}}
-@media(max-aspect-ratio:5/4) and (min-aspect-ratio:7/10){h1{top:13%;font-size:21vw}}
-
+body{background:var(--paper);color:var(--ocean)}
+.vela-defs{position:absolute;width:0;height:0;pointer-events:none}
+.vela-arrival{height:172svh;position:relative}
+.hero{
+ --rise:0%;
+ --headline:0%;
+ --readable:1;
+ --depth:1;
+ --pull:0%;
+ --x:0px;
+ position:sticky;top:0;
+ min-height:0;
+ background:#107aae;
+ color:white;
+}
+.vela-view{
+ position:absolute;
+ left:50%;top:0;
+ transform:translateX(-50%);
+ width:max(100%,159.88svh);
+ height:100%;
+}
+.vela-dolly,.vela-ledge,.vela-type{position:absolute;inset:0;pointer-events:none}
+.vela-dolly{
+ transform-origin:50% 68%;
+ transform:scale(var(--depth)) translate3d(0,var(--pull),0)
+}
+.vela-view img{object-fit:fill}
+.vela-dolly img{
+ animation:vela-back 2.9s var(--glide) both;
+ transform-origin:33% 69%;
+}
+@keyframes vela-back{
+ from{transform:scale(1.98)}
+}
+.vela-sky{background:linear-gradient(180deg,#002c486a,transparent 38%)}
+.vela-ledge{transform:translate3d(var(--x),var(--rise),0) scale(1.018);transform-origin:50% 55%}
+.vela-ledge img{
+ clip-path:url(#vela-foreground);
+ animation:vela-reveal 1.8s 1.04s var(--glide) both;
+ transform-origin:50% 84%;
+}
+@keyframes vela-reveal{
+ from{transform:translateY(86%) scale(1.15)}
+}
+.vela-type{
+ display:flex;
+ justify-content:center;
+ align-items:start;
+ padding-top:clamp(96px,13.8svh,27vw);
+ transform:translate3d(calc(var(--x) * -.45),var(--headline),0);
+ opacity:var(--readable)
+}
+h1{
+ font-size:min(20.65vw,30svh);
+ line-height:.91;
+ text-align:center;
+ letter-spacing:-.083em;
+ text-shadow:0 .02em .1em #17537116;
+}
+h1 span{
+ display:block;
+ letter-spacing:-.045em;
+ font-weight:400;
+ font-size:clamp(1.25rem,2.52vw,3.75rem);
+ margin:0 auto .29em;
+ animation:enter 1.18s .96s var(--glide) both;
+}
+h1 strong{
+ display:block;
+ padding-right:.065em;
+ font-weight:700;
+ animation:vela-type 1.42s .62s var(--glide) both;
+}
+@keyframes vela-type{
+ from{opacity:0;transform:translateY(44%) scale(.86);clip-path:inset(0 -15% 100%)}
+ to{opacity:1;transform:translateY(0);clip-path:inset(-20% -15% -15%)}
+}
+.hero .veil{background:linear-gradient(0deg,#052c347d,transparent 21%)}
+.vela-controls,header{animation:enter 1.1s 1.25s var(--glide) backwards}
+header{padding-block:clamp(20px,3.5svh,48px);padding-inline:var(--pad)}
+header:focus-within{animation:none}
+.brand{display:flex;align-items:center;gap:.38em;font-weight:700;letter-spacing:-.058em;font-size:clamp(1.28rem,1.7vw,2rem)}
+.brand svg{width:1.6em;height:1.6em}
+header nav{
+ gap:0;
+ padding:4px;
+ border-radius:3rem;
+ background:#ffffff24;
+ box-shadow:0 2px 8px #00233912;
+ backdrop-filter:blur(13px);
+ -webkit-backdrop-filter:blur(13px);
+ border:1px solid #ffffff38;
+}
+nav>*{padding:.78em 1.35em;border-radius:3rem;line-height:1.24}
+nav>*:hover,nav a:first-child{background:white;color:#082f2a;text-decoration:none}
+.action{gap:1.45em;font-weight:400;min-height:46px}
+.action:hover{background:#daffab}
+.vela-controls{
+ position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(22px,4.5svh,64px);
+ display:flex;align-items:center;justify-content:space-between;
+ font-size:clamp(.9rem,1.1vw,1.4rem)
+}
+.vela-place,.vela-down{display:inline-flex;align-items:center;gap:.52em;text-shadow:0 2px 10px #00282f75}
+.vela-place svg{fill:none;stroke:currentColor;stroke-width:1.6}
+.vela-down{gap:1em}
+.vela-down .round{color:var(--ink);background:var(--accent);transform:rotate(90deg);width:3.2em;height:3.2em;transition:transform .55s var(--glide)}
+.vela-down:hover .round{transform:translateY(5px) rotate(90deg)}
+.vela-down:hover{text-decoration:none}
+/* Two fluted oak panels with brass shadow gaps and a turned lever. */
+.vela-doors{
+ display:flex;
+ z-index:9;
+ overflow:hidden;
+ animation:vela-dismiss 1ms 1.86s both;
+}
+@keyframes vela-dismiss{to{visibility:hidden}}
+.hero:focus-within .vela-doors{visibility:hidden!important}
+.vela-door{
+ position:relative;
+ width:50%;
+ background:
+  linear-gradient(113deg,#fff9 0%,#fff1 46%,#7d63452e),
+  repeating-linear-gradient(90deg,#916d3d3d 0,#f2e5cd 2px,#d4c6ae 9px,#cbbda5 12px),
+  #f1eddf;
+ box-shadow:0 0 30px #15252470;
+ animation:vela-left 1.82s cubic-bezier(.58,.06,.17,1) both;
+}
+.vela-door:before{
+ content:"";
+ position:absolute;inset:0 0 0 auto;width:clamp(38px,6vw,120px);
+ background:linear-gradient(105deg,#ddcfbd,#f5f0e3 54%,#d5c8af);
+ border-inline:1px solid #b2a084;
+ box-shadow:0 0 10px #86735a55,inset -5px 0 3px #836d4a38
+}
+.vela-door:after,.vela-door i{
+ display:block;content:"";
+ position:absolute;top:52%;right:clamp(16px,2.4vw,48px);
+ width:clamp(20px,2.8vw,56px);aspect-ratio:1;
+ border-radius:100%;
+ background:linear-gradient(110deg,#513f26,#ddc59a 42%,#634b32);
+ box-shadow:-3px 8px 12px #543d2b50,inset -2px 1px 3px #2f291d45;
+ transform:translateX(50%);
+}
+.vela-door i{
+ position:absolute;z-index:1;top:calc(52% + clamp(5px,.8vw,16px));
+ width:clamp(52px,7.6vw,145px);height:clamp(10px,1.2vw,22px);
+ transform:translateX(6%);border-radius:12px;
+ background:linear-gradient(#482e14,#fbebbc 35%,#aa8d54 55%,#423118);
+}
+.vela-door+.vela-door{animation-name:vela-right}
+@keyframes vela-left{
+ from{transform:translateX(-8%)}to{transform:translateX(-111%)}
+}
+@keyframes vela-right{
+ from{transform:translateX(8%) scaleX(-1)}to{transform:translateX(111%) scaleX(-1)}
+}
+/* Island introduction and the scroll-expanded photo viewer. */
+.vela-intro{padding-block:clamp(76px,8.5vw,170px);text-align:center}
+.vela-coastline svg{width:104px;height:48px;margin:0 auto 24px}
+.vela-island-text small,.vela-listing-top small,.vela-finale small,.vela-view-title small{
+ font-size:.69rem;font-weight:400;letter-spacing:.15em
+}
+.vela-island-text h2{
+ font-size:clamp(2.55rem,7vw,9rem);
+ margin:.28em auto .4em;
+ line-height:.98
+}
+.vela-island-text h2 em{font:italic 1.08em/.85 Georgia,serif;letter-spacing:-.07em}
+.vela-island-text p{
+ max-width:48ch;
+ text-wrap:pretty;
+ margin:auto;
+ font-size:clamp(1rem,1.25vw,1.36rem);
+ color:#45635a;
+ line-height:1.55
+}
+.vela-tour{
+ --radius:24px;
+ --inset:var(--pad);
+ --scale:1.04;
+ --drift:0%;
+ height:92svh;
+ min-height:420px;
+ position:relative;
+}
+.vela-lookout{
+ position:relative;
+ height:100%;
+ color:white;
+ background:#305450;
+ overflow:hidden;
+ clip-path:inset(0 var(--inset) round var(--radius));
+ isolation:isolate;
+ touch-action:pan-y pinch-zoom;
+}
+.vela-scenes{
+ position:absolute;inset:0;
+ transform:translate3d(0,var(--drift),0) scale(var(--scale));
+ overflow:hidden;
+}
+.vela-scenes img{
+ opacity:0;
+ transition:opacity .85s ease, transform 1.45s var(--glide);
+ transform:scale(1.12);
+ user-select:none;
+}
+.vela-scenes img.active{opacity:1;transform:scale(1)}
+.vela-lookout:after{
+ content:"";
+ pointer-events:none;
+ position:absolute;inset:25% 0 0;
+ background:linear-gradient(0deg,#031f24c2,transparent 82%)
+}
+.vela-guide{
+ position:absolute;
+ z-index:1;
+ bottom:clamp(32px,6vw,105px);
+ left:calc(var(--inset) + var(--pad));
+ right:calc(var(--inset) + var(--pad));
+ display:flex;align-items:end;justify-content:space-between;gap:2rem
+}
+.vela-view-title h2{font-size:clamp(2.4rem,5.6vw,6.6rem);margin:.18em 0 .24em}
+.vela-view-title p{font-size:clamp(1rem,1.28vw,1.45rem)}
+.vela-view-controls{display:flex;gap:10px}
+.vela-view-controls button{width:54px;height:54px;color:#fff;border:1px solid #fffb;background:#23411d1f;backdrop-filter:blur(10px)}
+.vela-view-controls button:first-child svg{transform:rotate(180deg)}
+.vela-view-controls button:hover{background:var(--accent);color:var(--ink);border-color:transparent}
+/* Residence collection. */
+.vela-listing-top{align-items:end}
+.vela-listing-top h2{margin-top:.24em}
+.vela-listing-top .pill{border:1px solid #0a39334a}
+.vela-listing-top .pill:hover{background:#0a39330d}
+.tile figure{border-radius:18px;overflow:hidden}
+.tile img{aspect-ratio:.91}
+.tile .round{width:3em;height:3em;transition:background .35s,transform .55s var(--glide)}
+.tile:hover .round{background:var(--accent);transform:rotate(45deg)}
+.tile h3{letter-spacing:-.05em;font-size:clamp(1.55rem,2.23vw,3.5rem)}
+.tile p{font-size:clamp(.95rem,1.1vw,1.4rem)}
+.vela-finale,footer{background:var(--ocean);color:#fff}
+.vela-finale{
+ padding:clamp(52px,7vw,138px) var(--pad);
+ display:flex;align-items:center;justify-content:space-between;gap:1.8em
+}
+.vela-finale h2{margin-top:.25em;font-size:clamp(2.8rem,6.7vw,9rem)}
+.vela-finale .action{padding:1.25em 1.75em;gap:2.2em;font-size:1rem}
+footer{border-color:#fff3}
+footer span{opacity:.78}
+/* Preserve the proportions of the foreground as the viewport widens. */
+@media(min-aspect-ratio:8/5){
+ .vela-view{
+  --offset:calc(27svh - 16.89vw);
+  top:var(--offset);
+  height:62.55vw;
+ }
+ .vela-type{padding-top:calc(max(90px,13.8svh) - var(--offset))}
+}
+@media(max-width:950px){
+ header .action{padding-inline:1em;gap:.8em}
+ .brand{font-size:1.2rem}
+ nav>*{padding:.83em 1.08em}
+ .vela-guide{left:calc(var(--inset) + 5vw);right:calc(var(--inset) + 5vw)}
+}
+@media(max-aspect-ratio:4/5){
+ .vela-type{padding-top:16.3svh}
+ h1{font-size:22vw}
+}
+@media(max-width:760px){
+ :root{--pad:5.5vw}
+ .vela-arrival{height:153svh}
+ header{gap:9px}
+ header .menu{width:44px;height:44px}
+ header .action{min-height:44px;padding:.86em 1.15em}
+ .vela-place{font-size:.83rem}
+ .vela-down span{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .vela-down .round{width:48px;height:48px}
+ .vela-intro{padding-inline:18px}
+ .vela-island-text h2{font-size:clamp(2rem,10.5vw,4.4rem);line-height:1.04;margin:.48em auto}
+ .vela-island-text p{max-width:min(92%,37ch)}
+ .vela-tour{height:75svh}
+ .vela-guide{flex-direction:column;align-items:start;gap:1.35rem}
+ .vela-view-controls button{width:48px;height:48px}
+ .vela-view-title h2{font-size:clamp(2.05rem,8.55vw,3.3rem);margin-top:.4em}
+ .vela-view-title p{font-size:.95rem}
+ .vela-listing-top{gap:1.35em}
+ .vela-listing-top h2{font-size:clamp(2rem,8.8vw,3.9rem)}
+ .vela-listing-top .pill{min-height:44px;padding:.8em 1em;align-self:end}
+ .tile img{aspect-ratio:1.23}
+ .tile .round{background:var(--accent)}
+ .vela-finale{align-items:start;flex-direction:column}
+ .vela-finale h2{font-size:10vw}
+ footer{font-size:.78rem;gap:10px;align-items:center}
+ footer button,footer a{display:flex;align-items:center;min-height:44px}
+ footer .brand{flex-basis:100%}
+}
+@media(max-width:375px){
+ .brand{font-size:1.02rem}
+ header .action{font-size:.81rem;gap:.3em}
+ .vela-view-title p{font-size:.91rem}
+}
+@media(max-height:580px){
+ header{padding-block:12px}
+ .vela-type{padding-top:calc(68px - var(--offset,0px))}
+ .vela-controls{bottom:14px}
+ h1{font-size:min(18vw,25svh)}
+ h1 span{font-size:1.05rem}
+}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.001ms!important;animation-delay:0s!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
+ .vela-arrival{height:auto}
+ .vela-door,.vela-doors{display:none}
+ .vela-tour{--inset:var(--pad);--scale:1;--drift:0%}
 }
+/* Pin labels follow the same camera origin as the underlying villas. */
+.vela-pins{
+ --reveal:0;
+ position:absolute;inset:0;
+ opacity:var(--reveal);
+ pointer-events:none;
+}
+.vela-choose{
+ text-align:center;
+ position:absolute;
+ top:23%;width:100%;
+ text-shadow:0 2px 20px #12394977;
+ transform:translateY(calc(24px * (1 - var(--reveal))));
+}
+.vela-choose small{font-size:.68rem;font-weight:400;letter-spacing:.14em}
+.vela-choose div{font-size:clamp(2.6rem,6vw,8rem);letter-spacing:-.074em;line-height:1.06;margin-top:.15em}
+.vela-point{
+ position:absolute;
+ left:var(--at);
+ top:var(--elevation);
+ display:flex;flex-direction:column;align-items:center;
+ padding-bottom:42px;
+ transform:translate(-50%,-100%);
+ isolation:isolate;
+}
+.vela-point:hover{transform:translate(-50%,-100%)}
+.vela-point span{
+ background:#0c3028ca;
+ border:1px solid #ffffff50;
+ backdrop-filter:blur(9px);
+ display:flex;align-items:center;gap:15px;
+ min-height:46px;padding:.4em 1.15em;
+ line-height:1.2;
+ border-radius:3rem;
+ font-size:clamp(.85rem,1vw,1.18rem);
+ transition:color .3s,background .3s,transform .4s var(--glide);
+ transform:translateY(calc(-12px * (1 - var(--reveal))));
+}
+.vela-point:before,.vela-point:after{content:"";position:absolute;left:50%;bottom:0}
+.vela-point:before{height:44px;width:1px;background:#fff;z-index:-1}
+.vela-point:after{height:13px;width:13px;border-radius:50%;background:var(--accent);transform:translate(-50%,50%);box-shadow:0 0 0 7px #ffffff54}
+.vela-point svg{color:var(--accent)}
+.vela-point:hover span,.vela-point:focus-visible span{background:var(--accent);color:var(--ocean)}
+.vela-point:hover svg,.vela-point:focus-visible svg{color:inherit}
+.vela-pins:not([inert]) .vela-point{pointer-events:auto}
+.vela-point[data-item="0"]{--at:50%;--elevation:53%}
+.vela-point[data-item="1"]{--at:calc(50% - max(23.6vw,37.73svh) * var(--depth));--elevation:55%}
+.vela-point[data-item="2"]{--at:calc(50% + max(24.7vw,39.5svh) * var(--depth));--elevation:73%}
+.vela-point:focus-visible{outline-color:#fff;outline-offset:7px;border-radius:20px}
+.vela-view-controls button:focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:white}
+.vela-lookout{cursor:grab}
+.vela-lookout:active{cursor:grabbing}
+.vela-place,.vela-down span{text-shadow:0 1px 6px #001f24ad}
+.vela-finale-copy small{display:inline-block}
+.vela-point span{white-space:nowrap}
+.vela-pan{display:none}
+@media(max-aspect-ratio:3/2){
+ .vela-point:not(.is-current){display:none}
+
+ .vela-point[data-item="0"]{--elevation:53.5%}
+ .vela-point{left:calc(var(--at) + var(--pan,0px));animation:enterPin .5s var(--glide) both}
+ .vela-dolly{translate:var(--pan,0px) 0;transition:translate .7s var(--glide)}
+ .vela-pan{
+  position:absolute;bottom:14.5%;left:50%;
+  transform:translateX(-50%);
+  display:flex;gap:14px;align-items:center;
+  padding:4px;border-radius:4rem;
+  background:#092923ad;backdrop-filter:blur(10px);font-size:.85rem;
+ }
+ .vela-pins:not([inert]) .vela-pan{pointer-events:auto}
+ .vela-pan button{background:#fff2;width:44px;height:44px;color:white}
+ .vela-pan button:first-child svg{transform:rotate(180deg)}
+ .vela-pan button:hover{background:var(--accent);color:var(--ink)}
+ @keyframes enterPin{from{opacity:0}to{opacity:1}}
+}
+@media(max-height:570px){
+ .vela-choose{top:20%}
+ .vela-choose div{font-size:7svh}
+ .vela-point{padding-bottom:26px}
+ .vela-point:before{height:28px}
+ .vela-point span{font-size:.77rem;gap:7px;padding-inline:.8em}
+}
+@media(prefers-reduced-motion:reduce){
+ .vela-pins{display:none}
+}
+/* Focus restoration must not scroll the clipped camera itself. */
+.hero,.vela-lookout{overflow:clip}
+.vela-arrival{overflow-anchor:none}
+html:has(dialog[open]){overflow:hidden}
+body:has(dialog[open]){overflow:visible}

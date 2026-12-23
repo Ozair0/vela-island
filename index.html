@@ -3,29 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Tropical residences on Mahé">
+<meta name="description" content="Discover three private homes along the shore of Mahé, Seychelles. Explore the villas from the terrace to the beach.">
+<meta name="theme-color" content="#0a3531">
 <meta name="robots" content="noindex">
 <title>Vela Island — Tropical residences on Mahé</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vela Island — Tropical residences on Mahé">
+<meta property="og:url" content="https://vela-island.vercel.app/">
+<meta property="og:image" content="https://vela-island.vercel.app/preview.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
-<link rel="preload" as="image" href="assets/48.webp">
+<link rel="preload" fetchpriority="high" as="image" href="assets/49.webp">
+<link rel="preload" fetchpriority="high" as="image" href="assets/48.webp">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="experience.css">
+<script defer src="lenis.min.js"></script>
+<script defer src="experience.js"></script>
 </head>
 <body id="top">
+<svg class="vela-defs" width="0" height="0" aria-hidden="true">
+ <defs>
+  <symbol id="vela-mark" viewBox="0 0 44 44">
+   <path d="M22 1C23 17 28 26 42 32L10 32C17 26 21 17 22 1Z" fill="currentColor"/>
+   <path d="M19 8C15 21 9 27 1 30L9 30Q17 23 19 8M3 35H42C35 35 33 42 20 42S0 35 3 35" fill="currentColor"/>
+  </symbol>
+  <symbol id="vela-out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="vela-next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.65"/></symbol>
+  <clipPath id="vela-foreground" clipPathUnits="objectBoundingBox">
+   <!-- Trace the balcony, leaving both openings beneath the arms transparent. -->
+   <path transform="scale(.000630517 .001008065)" clip-rule="evenodd"
+    d="M0 515H527Q553 499 587 501C617 489 638 468 664 455Q676 450 698 420Q719 366 748 374C737 358 752 353 746 335Q747 273 791 270Q838 269 836 339Q832 354 838 374Q861 367 881 413Q905 451 921 458C950 475 971 498 990 502Q1021 499 1049 514H1586V992H0Z
+      M600 513Q661 492 688 466Q720 443 731 424L750 495L740 513Z
+      M845 513L832 495L851 424Q880 466 910 483Q958 506 980 513Z"/>
+  </clipPath>
+ </defs>
+</svg>
 <main>
-<div class="hero">
- <img class="cover opening" src="assets/49.webp" alt="">
- <div class="scene"><img class="cover" src="assets/48.webp" alt="A terrace looking over the bay on Mahé"><div class="veil"></div>
- <h1><span>Come home to</span>Paradise</h1><img class="cover front" src="assets/48.webp" alt=""></div>
- <div class="doors cover"><i></i><i></i></div>
- <header><a href="#top" class="brand">VELA<b>ISLAND</b></a><nav><a href="#top">Home</a><a href="#island">The island</a><a href="#villas">Villas</a><button data-saved>Saved</button></nav><button class="action" data-inquire="Island visit">Visit us <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button class="menu round" aria-label="Navigation" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path d="M2 8h20M2 16h20"/></svg></button></header>
- <a href="#island" class="down round" aria-label="Explore the island">↓</a>
+<div class="vela-arrival">
+ <div class="hero">
+  <div class="vela-view">
+   <div class="vela-dolly"><img class="cover" src="assets/49.webp" fetchpriority="high" alt="Private villas overlooking a palm-lined bay on Mahé"></div>
+   <div class="vela-sky cover"></div>
+   <div class="vela-type">
+    <h1><span>Come home to</span><strong>Paradise</strong></h1>
+   </div>
+   <div class="vela-ledge"><img src="assets/48.webp" alt="A woman takes in the ocean from the balcony" fetchpriority="high" class="cover"></div>
+  </div>
+  <div class="vela-pins" inert>
+   <div class="vela-choose"><small>Three private villas</small><div>Find your view.</div></div>
+   <button class="vela-point" data-item="1"><span>North Point <svg aria-hidden="true"><use href="#vela-out"/></svg></span></button>
+   <button class="vela-point is-current" data-item="0"><span>Coconut Ridge <svg aria-hidden="true"><use href="#vela-out"/></svg></span></button>
+   <button class="vela-point" data-item="2"><span>Lagoon House <svg aria-hidden="true"><use href="#vela-out"/></svg></span></button>
+   <div class="vela-pan">
+    <button class="round" aria-label="See villa to the left"><svg aria-hidden="true"><use href="#vela-next"/></svg></button>
+    <span aria-live="polite">2 of 3</span>
+    <button class="round" aria-label="See villa to the right"><svg aria-hidden="true"><use href="#vela-next"/></svg></button>
+   </div>
+  </div>
+  <div class="veil"></div>
+  <header>
+   <a href="#top" class="brand"><svg aria-hidden="true"><use href="#vela-mark"/></svg>Vela Island</a>
+   <nav aria-label="Main"><a href="#top">Home</a><a href="#island">The island</a><a href="#villas">Villas</a><button data-saved>Saved</button></nav>
+   <button class="action" data-inquire="Island visit">Visit us <svg aria-hidden="true"><use href="#vela-out"/></svg></button>
+   <button class="menu round" aria-label="Navigation" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path d="M2 8h20M2 16h20"/></svg></button>
+  </header>
+  <div class="vela-controls">
+   <div class="vela-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 10c0 5.6-7.7 12-7.7 12s-7.7-6.4-7.7-12a7.7 7.7 0 1 1 15.4 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Mahé, Seychelles</div>
+   <a href="#island" class="vela-down"><span>Explore the island</span><i class="round"><svg aria-hidden="true"><use href="#vela-next"/></svg></i></a>
+  </div>
+  <div class="vela-doors cover" aria-hidden="true">
+   <div class="vela-door"><i></i></div><div class="vela-door"><i></i></div>
+  </div>
+ </div>
 </div>
-<section class="section split" id="island"><div><small>Mahé · Seychelles</small><h2>Between the palms and the sea.</h2><p>Follow the ridge to a terrace above the bay or take the garden steps down to the sand. Three private homes offer three perspectives on the island.</p><a class="action" href="#villas">View villas <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><img src="assets/49.webp" loading="lazy" alt="Villas in tropical forest by the sea"></section>
-<section class="section" id="villas"><div class="row"><h2>Island homes</h2><small>01 — 03</small></div><div class="grid"><button class="tile" data-item="0"><figure><img loading="lazy" src="assets/49.webp" alt=""><span class="round"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></span></figure><h3>Coconut Ridge</h3><p>Hillside · 3 bedrooms</p></button><button class="tile" data-item="1"><figure><img loading="lazy" src="assets/p0.webp" alt=""><span class="round"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></span></figure><h3>North Point</h3><p>Oceanfront · 4 bedrooms</p></button><button class="tile" data-item="2"><figure><img loading="lazy" src="assets/p5.webp" alt=""><span class="round"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></span></figure><h3>Lagoon House</h3><p>Beachside · 2 bedrooms</p></button></div></section>
-
+<section class="section vela-intro" id="island">
+ <div class="vela-coastline" aria-hidden="true"><svg viewBox="0 0 120 52" fill="none" stroke="currentColor" stroke-width="2"><path d="M37 34A23 23 0 0 1 83 34M60 3V0m-16 7-3-5M32 18l-5-3m56-1 6-5M75 7l3-5M4 34H116M21 41H99M39 48H81"/></svg></div>
+ <div class="vela-island-text">
+  <small>Life on Mahé</small>
+  <h2>Between the palms<br>and <em>the sea.</em></h2>
+  <p>Follow a shaded path down from the ridge. Past the last stand of palms, the garden gives way to a quiet stretch of sand. Three homes share this little corner of Mahé.</p>
+ </div>
+</section>
+<section aria-label="The view from Vela" class="vela-tour" id="views">
+ <div class="vela-lookout">
+  <div class="vela-scenes" aria-hidden="true">
+   <img src="assets/lagoon.webp" alt="" class="cover active" loading="lazy">
+   <img src="assets/p5.webp" alt="" class="cover" loading="lazy">
+   <img src="assets/49.webp" alt="" class="cover" loading="lazy">
+  </div>
+  <div class="vela-guide">
+   <div class="vela-view-title" aria-live="polite" aria-atomic="true">
+    <small>01 / 03</small>
+    <h2>The pool terrace</h2>
+    <p>Float at eye level with the ocean.</p>
+   </div>
+   <div class="vela-view-controls">
+    <button class="round" aria-label="Previous view"><svg aria-hidden="true"><use href="#vela-next"/></svg></button>
+    <button class="round" aria-label="Next view"><svg aria-hidden="true"><use href="#vela-next"/></svg></button>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section" id="villas">
+ <div class="row vela-listing-top"><div><small>Private residences</small><h2>Island homes</h2></div><button data-saved class="pill">Saved places <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 21 4 13C-2 6 7-1 12 6c5-7 14 0 8 7Z"/></svg></button></div>
+ <div class="grid">
+  <button class="tile" data-item="0">
+   <figure><img loading="lazy" src="assets/49.webp" alt=""><span class="round"><svg aria-hidden="true"><use href="#vela-out"/></svg></span></figure>
+   <h3>Coconut Ridge</h3><p>Hillside · 3 bedrooms</p>
+  </button>
+  <button class="tile" data-item="1">
+   <figure><img loading="lazy" src="assets/lagoon.webp" alt=""><span class="round"><svg aria-hidden="true"><use href="#vela-out"/></svg></span></figure>
+   <h3>North Point</h3><p>Oceanfront · 4 bedrooms</p>
+  </button>
+  <button class="tile" data-item="2">
+   <figure><img loading="lazy" src="assets/p5.webp" alt=""><span class="round"><svg aria-hidden="true"><use href="#vela-out"/></svg></span></figure>
+   <h3>Lagoon House</h3><p>Beachside · 2 bedrooms</p>
+  </button>
+ </div>
+</section>
+<section class="vela-finale">
+ <div class="vela-finale-copy"><small>In person or online</small><h2>Take a closer look.</h2></div>
+ <button class="action" data-inquire="Island visit">Plan a visit <svg aria-hidden="true"><use href="#vela-out"/></svg></button>
+</section>
 </main>
-<footer><a href="#top" class="brand">Vela Island</a><span>Design concept · Illustrative properties and pricing</span><button data-saved>Saved places ♡</button><a href="#top">Back to top ↑</a></footer>
+<footer><a href="#top" class="brand"><svg aria-hidden="true"><use href="#vela-mark"/></svg>Vela Island</a><span>Design concept · Illustrative properties and pricing</span><button data-saved>Saved places ♡</button><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Property information"><button class="round close" aria-label="Close dialog">✕</button><div id="content"></div></dialog>
 </body>
 </html>
